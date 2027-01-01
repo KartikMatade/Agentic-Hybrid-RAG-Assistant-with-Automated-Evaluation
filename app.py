@@ -1,13 +1,25 @@
 import os
+import threading
+import time
 import requests
 import streamlit as st
 
-try:
-    API = st.secrets["API_URL"]
-except Exception:
-    API = os.getenv("API_URL", "http://127.0.0.1:8000")
+API = "http://127.0.0.1:8000"
 
-API = API.rstrip("/")
+@st.cache_resource
+def start_backend():
+    try:
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        return  # on your laptop, run uvicorn yourself
+
+    import uvicorn
+    from api import app as api_app
+    threading.Thread(target=uvicorn.run, args=(api_app,),
+                     kwargs={"port": 8000}, daemon=True).start()
+    time.sleep(3)
+
+start_backend()
 
 if "history" not in st.session_state:
     st.session_state.history = ""
