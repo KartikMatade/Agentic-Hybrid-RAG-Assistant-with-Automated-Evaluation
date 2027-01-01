@@ -2,7 +2,7 @@
 
 Ask questions about a PDF and get answers with page citations.
 
-**Live demo:** https://your-app.streamlit.app
+**Live demo:**https://agentic-hybrid-rag-assistant-with-automated-evaluationgit-ls5c.streamlit.app/
 
 ## Features
 - Hybrid search (vector + BM25) with Reciprocal Rank Fusion
