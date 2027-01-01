@@ -1,7 +1,8 @@
+import os
 import requests
 import streamlit as st
 
-API = "http://127.0.0.1:8000"
+API = os.getenv("https://agentic-hybrid-rag-assistant-with.onrender.com/","http://127.0.0.1:8000")
 st.title("Agentic Hybrid RAG Assistant")
 
 if "history" not in st.session_state:
