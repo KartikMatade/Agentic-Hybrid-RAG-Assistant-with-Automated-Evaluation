@@ -2,6 +2,8 @@
 
 Ask questions about a PDF and get answers with page citations.
 
+**Live demo:** https://your-app.streamlit.app
+
 ## Features
 - Hybrid search (vector + BM25) with Reciprocal Rank Fusion
 - LangGraph agent: routing, relevance grading, one retry
@@ -20,11 +22,11 @@ graph TD
   E -->|no, again| I[Not found]
 ```
 
+
 ## Run locally
 1. `pip install -r requirements.txt`
-2. Add `GROQ_API_KEY` to a `.env` file
-3. `uvicorn api:app`
-4. In a second terminal: `streamlit run app.py`
+2. Create `.streamlit/secrets.toml` with `GROQ_API_KEY = "your_key"`
+3. `streamlit run app.py` (it starts the API too)
 
 ## Evaluation
 First run (10 questions): 6 of 9 answerable questions answered,
