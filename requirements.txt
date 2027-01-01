@@ -3,7 +3,6 @@ pydantic
 pypdf
 langchain-core
 langchain-groq
-langchain-chroma
 langchain-text-splitters
 langgraph
 fastembed

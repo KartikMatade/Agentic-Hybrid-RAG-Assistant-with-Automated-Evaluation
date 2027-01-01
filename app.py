@@ -19,8 +19,7 @@ if pdf and st.button("Index PDF"):
         st.session_state.history = ""
         st.success(f"Indexed {r.json()['chunks']} chunks")
     else:
-        st.error(r.text)
-
+        st.error(f"Backend error {r.status_code}. Wait a minute, then index the PDF again.")
 question = st.chat_input("Ask about your document")
 if question:
     st.chat_message("user").write(question)
@@ -43,4 +42,4 @@ if question:
 
         st.session_state.history += f"User: {question}\nAssistant: {data['answer'][:300]}\n"
     else:
-        st.error(r.text)
+          st.error(f"Backend error {r.status_code}. Wait a minute, then index the PDF again.")

@@ -3,7 +3,7 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from fastembed import TextEmbedding
 from langchain_core.embeddings import Embeddings
-from langchain_chroma import Chroma
+from langchain_core.vectorstores import InMemoryVectorStore
 import re
 from rank_bm25 import BM25Okapi
 
@@ -46,7 +46,7 @@ def split_documents(documents):
 
 class LocalEmbeddings(Embeddings):
     def __init__(self):
-        self.model =TextEmbedding("BAAI/bge-small-en-v1.5")
+        self.model =TextEmbedding("BAAI/bge-small-en-v1.5",threads=1)
 
     def embed_documents(self, texts):
         return [vector.tolist() for vector in self.model.embed(texts, batch_size=16)]
@@ -55,12 +55,7 @@ class LocalEmbeddings(Embeddings):
         return list(self.model.query_embed(text))[0].tolist()
 
 def build_vector_store(chunks):
-    embeddings= LocalEmbeddings()
-    Chroma(persist_directory="chroma_db", embedding_function=embeddings).delete_collection()
-    ids= [f"{chunk.metadata['source']}-{i}" for i, chunk in enumerate(chunks)]
-    return Chroma.from_documents(
-        chunks,embeddings,ids=ids, persist_directory="chroma_db"
-    )   
+    return InMemoryVectorStore.from_documents(chunks, LocalEmbeddings())
 
 STOP_WORDS = {
     "what","does","do","is","are","the","a","an",
