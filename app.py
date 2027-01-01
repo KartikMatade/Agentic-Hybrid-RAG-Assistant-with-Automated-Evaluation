@@ -8,16 +8,22 @@ API = "http://127.0.0.1:8000"
 
 @st.cache_resource
 def start_backend():
-    try:
-        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
-    except Exception:
-        return  # on your laptop, run uvicorn yourself
+    if "GROQ_API_KEY" not in st.secrets:
+        raise RuntimeError("GROQ_API_KEY is missing from Streamlit secrets")
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 
     import uvicorn
     from api import app as api_app
     threading.Thread(target=uvicorn.run, args=(api_app,),
                      kwargs={"port": 8000}, daemon=True).start()
-    time.sleep(3)
+
+    for _ in range(60):
+        try:
+            requests.get(f"{API}/health", timeout=1)
+            return
+        except requests.RequestException:
+            time.sleep(1)
+    raise RuntimeError("Backend did not start. Check the app logs.")
 
 start_backend()
 
